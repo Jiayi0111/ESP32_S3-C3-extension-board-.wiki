@@ -72,3 +72,87 @@ This file contains the **ESP32's main program**.
 
 Before running the project, let’s first **understand the project structure**. 🚀
 
+## 3.3 **Compiling and Flashing the Program**  
+In the bottom of VSCode, several configuration options need to be set, as shown in the image below.
+![image](https://github.com/user-attachments/assets/c9db1592-5804-45f4-bc4c-0b4ff5ad984c)
+
+### **1️⃣ Selecting the Target Chip **
+Click the chip icon to choose the target ESP chip.
+
+![image](https://github.com/user-attachments/assets/4b355a70-cb33-4e91-aaf8-d270b9675fa7)
+
+Then, a list of available ESP chips will appear—select **esp32s3**.
+
+### **2️⃣ Selecting the Flashing Method **
+choose **ESP-PROG-2**
+
+![image](https://github.com/user-attachments/assets/84131b1f-127f-4af4-8221-10bc36c6050d)
+
+  - This is **USB-to-Serial**, as indicated by the configuration file:  
+    ```plaintext
+    board/esp32s3-bridge.cfg
+    ```
+**After selecting the target chip and flashing method**, **wait** for the **progress bar** in the **bottom-right corner** to complete before proceeding.
+
+### **3️⃣ Selecting the Serial Port**  
+- Click the **COM icon** to choose the **serial port**.  
+
+![image](https://github.com/user-attachments/assets/dd20ad7c-6e79-47f8-bece-6df1af38d8de)
+
+- **Before selecting the port**, ensure that the **ESP32 development board is connected** to your computer.  
+- After clicking, a **list of available serial ports** will appear.  
+- Select the one labeled with **ESP32**, for example, **COM6**.  
+- **After selection, the microcontroller will restart once** automatically.
+
+### **4️⃣ Understanding the Project Structure**  
+
+After configuration, new **folders and files** will appear in the project directory:
+
+📂 **`.vscode`** → Stores **configuration files** (e.g., `settings.json`).  
+📂 **`build`** → Stores **compiled binaries** (this folder takes up the most space after compilation).  
+📄 **`sdkconfig`** → Stores **ESP-IDF build settings**.  
+📄 **`sdkconfig.old`** → A **backup** of the previous `sdkconfig`.
+
+Inside **`.vscode/settings.json`**, you’ll find key configurations, you may check them before building:
+
+```json
+{
+    "idf.portWin": "COM19",  // Selected serial port
+    "idf.adapterTargetName": "esp32s3",  // Selected ESP chip
+    "idf.openOcdConfigs": ["board/esp32s3-bridge.cfg"]  // Flashing method (USB-to-Serial)
+}
+```
+
+### **5️⃣ One-Click Compilation, Flashing, and Terminal Output**  
+🔥 **Click the fire icon**—this is the **"One-Click Build & Flash"** button.  
+![image](https://github.com/user-attachments/assets/73863202-b319-4c83-ac6e-f20e8f59177f)
+
+- This **automatically performs** the following actions:  
+  ✅ **Compile the code**  
+  ✅ **Flash it to the ESP32**  
+  ✅ **Open the serial terminal for debugging**  
+
+### **📌 Running the Program and Viewing the Output**  
+After flashing, the **terminal will open automatically**, displaying messages like:
+
+```plaintext
+Hello world!
+This is esp32s3 chip with 2 CPU core(s), WiFi/BLE, silicon revision v0.2, 16MB external flash
+Minimum free heap size: 390648 bytes
+Restarting in 10 seconds...
+Restarting in 9 seconds...
+Restarting in 8 seconds...
+Restarting in 7 seconds...
+Restarting in 6 seconds...
+Restarting in 5 seconds...
+```
+
+🎯 The **ESP32 will restart every 10 seconds** and print the message again.
+
+---
+
+### **📌 How to Exit the Serial Terminal**  
+To **close the terminal**, use the shortcut:  
+```plaintext
+Ctrl + ]
+```

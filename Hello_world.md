@@ -156,3 +156,8 @@ To **close the terminal**, use the shortcut:
 ```plaintext
 Ctrl + ]
 ```
+
+
+
+## Next
+Understanding Project Structure 

@@ -1,4 +1,4 @@
-## Setting Up the Development Environment
+## Setting Up Development Environment
 
 The ESP-IDF development environment can be installed on Windows, Linux, and macOS. The official ESP-IDF Programming Guide by Espressif provides detailed installation instructions for each operating system. If you're interested in the step-by-step guide, you can check out the official documentation. However, if you prefer a quicker setup, continue reading below.
 
